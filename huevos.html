@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avícola Origen · Huevos de gallinas libres</title>
+<meta name="description" content="Huevos de gallinas de libre pastoreo, producción familiar en Sector Cerro Negro, Quillón. Entregas a domicilio en Concepción y alrededores.">
+<meta property="og:title" content="Avícola Origen · Huevos de gallinas libres">
+<meta property="og:description" content="No todos los huevos son iguales. Libre pastoreo, sin jaulas. Entrega los domingos.">
+<meta property="og:image" content="img/brochure-avicola-origen.jpg">
+<style>
+  :root { --verde:#2f4a1f; --verde2:#1d3112; --crema:#fdf0dc; --cafe:#8a3a12; --wa:#1fa855; --wa2:#15803d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,"Times New Roman",serif; background:var(--crema); color:#2b2118; }
+  header { background:var(--verde); color:#fff; text-align:center; padding:26px 16px 24px; border-radius:0 0 28px 28px; box-shadow:0 6px 0 var(--verde2); }
+  header h1 { margin:0; font-size:2rem; letter-spacing:1px; }
+  header p { margin:6px 0 0; font-style:italic; opacity:.95; }
+  header .lugar { font-style:normal; font-size:.95rem; margin-top:8px; }
+  main { max-width:900px; margin:0 auto; padding:22px 16px 40px; }
+  .lema { text-align:center; font-size:1.5rem; font-weight:bold; margin:6px 0 4px; }
+  .sub { text-align:center; color:var(--cafe); font-style:italic; margin:0 0 18px; }
+  .brochure { display:block; width:min(320px,100%); margin:0 auto 22px; border-radius:16px; border:4px solid #fff; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+  h2 { text-align:center; color:var(--verde); margin:6px 0 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .card { background:#fff; border:3px solid var(--verde); border-radius:18px; padding:16px 14px; text-align:center; box-shadow:0 5px 0 var(--verde); display:flex; flex-direction:column; gap:8px; }
+  .card h3 { margin:0; font-size:1.25rem; color:var(--verde); }
+  .card .desc { margin:0; color:#6b5a48; font-size:.95rem; flex:1; }
+  .precio { background:var(--cafe); color:#fff; font-weight:bold; font-size:1.5rem; border-radius:12px; padding:6px 0; }
+  .pedir { display:block; text-decoration:none; background:var(--wa); color:#fff; font-weight:bold; padding:12px 8px; border-radius:30px; box-shadow:0 4px 0 var(--wa2); font-family:Arial,Helvetica,sans-serif; }
+  .info { background:#fff; border-radius:18px; padding:16px 18px; margin-top:22px; line-height:1.5; border-left:6px solid var(--verde); }
+  .info p { margin:6px 0; }
+  .dom { display:inline-block; background:#ffd400; color:#2b2118; font-weight:bold; padding:6px 14px; border-radius:20px; }
+  .qty { display:flex; align-items:center; justify-content:center; gap:14px; }
+  .qty button { width:44px; height:44px; border-radius:50%; border:3px solid var(--verde); background:#fff; color:var(--verde); font-size:1.5rem; font-weight:bold; cursor:pointer; }
+  .qty output { min-width:30px; font-size:1.4rem; font-weight:bold; font-family:Arial,Helvetica,sans-serif; }
+  form { background:#fff; border:3px solid var(--verde); border-radius:18px; padding:18px; margin-top:22px; box-shadow:0 5px 0 var(--verde); font-family:Arial,Helvetica,sans-serif; }
+  form h2 { margin-top:0; font-family:Georgia,serif; }
+  label { display:block; font-weight:bold; margin:10px 0 4px; font-size:.95rem; }
+  input, textarea { width:100%; padding:11px; border:2px solid #cdbfa8; border-radius:10px; font-size:1rem; font-family:inherit; }
+  .resumen { background:var(--crema); border-radius:12px; padding:12px 14px; margin:14px 0; line-height:1.6; }
+  .resumen .total { font-size:1.25rem; font-weight:bold; color:var(--cafe); }
+  button.enviar { width:100%; border:0; cursor:pointer; background:var(--wa); color:#fff; font-weight:bold; font-size:1.1rem; padding:14px; border-radius:30px; box-shadow:0 4px 0 var(--wa2); }
+  .aviso { color:#b3261e; font-weight:bold; min-height:1.2em; margin:8px 0 0; }
+  .volver { display:block; text-align:center; margin-top:26px; color:var(--verde); font-weight:bold; font-family:Arial,Helvetica,sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AVÍCOLA ORIGEN</h1>
+  <p>Producción familiar</p>
+  <p class="lugar">📍 Sector Cerro Negro, Quillón</p>
+</header>
+<main>
+  <div class="lema">No todos los huevos son iguales.</div>
+  <p class="sub">La diferencia comienza en cómo se crían las gallinas.</p>
+
+  <h2>🐔 Huevos de gallinas libres</h2>
+  <div class="grid" id="lista"></div>
+
+  <form id="form">
+    <h2>📝 Haz tu pedido</h2>
+    <p style="margin:0">Elige cuántas bandejas quieres arriba con + y completa tus datos. Se abre WhatsApp con el pedido listo para Avícola Origen.</p>
+    <div class="resumen" id="resumen">Aún no eliges ninguna bandeja.</div>
+    <label for="nom">Nombre</label><input id="nom" autocomplete="name" required>
+    <label for="tel">Tu teléfono</label><input id="tel" type="tel" autocomplete="tel" placeholder="+56 9 ..." required>
+    <label for="dir">Dirección</label><input id="dir" autocomplete="street-address" required>
+    <label for="com">Comuna</label><input id="com" placeholder="Concepción, Hualpén, ..." required>
+    <label for="ref">Referencia o comentario (opcional)</label><textarea id="ref" rows="2"></textarea>
+    <button type="submit" class="enviar">💬 Enviar pedido por WhatsApp</button>
+    <p class="aviso" id="aviso"></p>
+  </form>
+
+  <div class="info">
+    <p><b>Libre pastoreo, sin jaulas.</b> Acceso al aire libre: las gallinas exploran, escarban y pastorean.</p>
+    <p>Alimentos de alta calidad para cada etapa de su vida. Huevos frescos, entregados la misma semana de recolección.</p>
+    <p><span class="dom">📅 Entrega los días domingo</span></p>
+    <p>📍 Entregas a domicilio en Concepción y alrededores.</p>
+    <p>🤝 <b>Llega a Tu Puerta solo promociona a Avícola Origen</b>: no vendemos ni cobramos comisión por estos huevos. Contacta directamente al vendedor.</p>
+    <p>💬 Los pedidos llegan por WhatsApp directo a Avícola Origen: <b id="tels"></b></p>
+    <p>🚚 <b>Sin costo de envío.</b></p>
+    <p>📷 Instagram: <b>@sra.ponedora</b></p>
+  </div>
+  <p class="sub" style="margin-top:26px">Conoce más de Avícola Origen (toca la imagen para verla grande)</p>
+  <a href="img/brochure-avicola-origen.jpg" target="_blank" rel="noopener"><img class="brochure" src="img/brochure-avicola-origen.jpg" alt="Brochure de Avícola Origen: huevos de gallinas de libre pastoreo"></a>
+  <a class="volver" href="./">← Volver a la tienda Llega a Tu Puerta</a>
+</main>
+<script>
+const EMPRESA = "Avícola Origen";
+const TELEFONOS = [{ num: "56985850859", texto: "+56 9 8585 0859" }, { num: "56996988010", texto: "+56 9 9698 8010" }];
+const HUEVOS = [{"id":245,"cat":"Huevos libre pastoreo (domingos)","nombre":"Huevos Primera libre pastoreo","desc":"30 huevos de gallinas libres · Entrega los domingos","precio":5500,"img":"img/huevos.jpg"},{"id":246,"cat":"Huevos libre pastoreo (domingos)","nombre":"Huevos Extra libre pastoreo","desc":"30 huevos de gallinas libres · Entrega los domingos","precio":6500,"img":"img/huevos.jpg"},{"id":247,"cat":"Huevos libre pastoreo (domingos)","nombre":"Huevos Jumbo libre pastoreo","desc":"30 huevos de gallinas libres · Entrega los domingos","precio":8000,"img":"img/huevos.jpg"},{"id":248,"cat":"Huevos libre pastoreo (domingos)","nombre":"Huevos Jumbo libre pastoreo","desc":"20 huevos de gallinas libres · Entrega los domingos","precio":5300,"img":"img/huevos.jpg"}];
+const fmt = n => "$" + n.toLocaleString("es-CL");
+document.getElementById("tels").textContent = TELEFONOS[0].texto;
+const lista = document.getElementById("lista");
+const cant = {};
+const resumen = document.getElementById("resumen");
+const nombreCorto = p => p.nombre.replace("Huevos ", "").replace(" libre pastoreo", "");
+const unidades = p => p.desc.split(" huevos")[0];
+function actualizar() {
+  const items = HUEVOS.filter(p => cant[p.id]);
+  if (!items.length) { resumen.textContent = "Aún no eliges ninguna bandeja."; return; }
+  let total = 0;
+  resumen.innerHTML = items.map(p => { total += cant[p.id] * p.precio; return cant[p.id] + " × " + nombreCorto(p) + " (" + unidades(p) + " huevos) = " + fmt(cant[p.id] * p.precio); }).join("<br>") + '<br><span class="total">Total: ' + fmt(total) + "</span> · sin costo de envío";
+}
+HUEVOS.forEach(p => {
+  cant[p.id] = 0;
+  const el = document.createElement("div");
+  el.className = "card";
+  el.innerHTML = '<h3></h3><p class="desc"></p><div class="precio"></div><div class="qty"><button type="button" aria-label="Menos">−</button><output>0</output><button type="button" aria-label="Más">+</button></div>';
+  el.querySelector("h3").textContent = nombreCorto(p);
+  el.querySelector(".desc").textContent = unidades(p) + " huevos de gallinas libres";
+  el.querySelector(".precio").textContent = fmt(p.precio);
+  const out = el.querySelector("output"), [menos, mas] = el.querySelectorAll("button");
+  menos.onclick = () => { cant[p.id] = Math.max(0, cant[p.id] - 1); out.textContent = cant[p.id]; actualizar(); };
+  mas.onclick = () => { cant[p.id]++; out.textContent = cant[p.id]; actualizar(); };
+  lista.appendChild(el);
+});
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const items = HUEVOS.filter(p => cant[p.id]);
+  const aviso = document.getElementById("aviso");
+  if (!items.length) { aviso.textContent = "Elige al menos una bandeja con el botón +."; return; }
+  aviso.textContent = "";
+  const total = items.reduce((t, p) => t + cant[p.id] * p.precio, 0);
+  const v = id => document.getElementById(id).value.trim();
+  const ahora = new Date(), d2 = n => String(n).padStart(2, "0");
+  const raya = "──────────────────";
+  const msg = [
+    "🐔 *PEDIDO DE HUEVOS · " + EMPRESA + "*",
+    "Desde la página de Llega a Tu Puerta · " + d2(ahora.getDate()) + "/" + d2(ahora.getMonth() + 1) + "/" + ahora.getFullYear(),
+    raya,
+    "👤 " + v("nom"),
+    "📞 " + v("tel"),
+    "📍 " + v("dir") + ", " + v("com") + (v("ref") ? " (" + v("ref") + ")" : ""),
+    raya,
+    ...items.map((p, i) => (i + 1) + ". " + nombreCorto(p) + " (" + unidades(p) + " huevos)\n    " + cant[p.id] + " x " + fmt(p.precio) + " = *" + fmt(cant[p.id] * p.precio) + "*"),
+    raya,
+    "💰 *TOTAL: " + fmt(total) + "* (sin costo de envío)",
+    "📅 Entrega: día domingo",
+    "",
+    "¡Gracias! 💚"
+  ].join("\n");
+  window.open("https://wa.me/" + TELEFONOS[0].num + "?text=" + encodeURIComponent(msg), "_blank");
+});
+</script>
+</body>
+</html>
