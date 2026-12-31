@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Llega a Tu Puerta</title>
+<title>Pedidos Listos</title>
 <link rel="icon" type="image/png" href="img/favicon.jpg">
 <meta name="description" content="Aseo, papelería, congelados y más. Pide por WhatsApp y te lo llevamos a domicilio.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Llega a Tu Puerta">
+<meta property="og:title" content="Pedidos Listos">
 <meta property="og:description" content="Aseo, papelería, congelados y más. Pide por WhatsApp y te lo llevamos a domicilio.">
-<meta property="og:url" content="https://vperez-oss.github.io/llegaatupuerta/">
-<meta property="og:image" content="https://vperez-oss.github.io/llegaatupuerta/img/logo.jpg">
+<meta property="og:url" content="https://vperez-oss.github.io/pedidoslistos/">
+<meta property="og:image" content="https://vperez-oss.github.io/pedidoslistos/img/logo.jpg">
 <style>
   :root { --rosa:#ff2d87; --naranja:#ff8a00; --amarillo:#ffd400; --violeta:#6a2cff; --verde:#00c853; --verde2:#00a844; --texto:#24123d; }
   * { box-sizing:border-box; }
@@ -209,7 +209,7 @@
 
 <script>
 /* ========= EDITA AQUÍ ========= */
-const NEGOCIO  = "Llega a Tu Puerta";
+const NEGOCIO  = "Pedidos Listos";
 const TELEFONO = "56977492966";   // código de país + número, sin + ni espacios
 const MONEDA   = "$";
 const COSTO_DESPACHO = 3000;      // costo del despacho a domicilio
@@ -312,7 +312,7 @@ function pintar() {
         <div class="precio">${fmt(p.precio)}${p.antes ? `<span class="antes">${fmt(p.antes)}</span>` : ""}</div>
         ${p.antes ? `<span class="dto">-${Math.round((1 - p.precio / p.antes) * 100)}%</span>` : ""}
         ${p.cat === HUEVOS
-          ? `<a class="pedirDirecto" target="_blank" rel="noopener" href="https://wa.me/${HUEVOS_EMPRESA.telefonos[0].num}?text=${encodeURIComponent(`Hola ${HUEVOS_EMPRESA.nombre}, quiero pedir ${p.nombre.replace(" libre pastoreo", "")} (${p.desc.split(" · ")[0]}) a ${fmt(p.precio)} para el domingo. Los vi en la tienda Llega a Tu Puerta.`)}">💬 Pedir a ${HUEVOS_EMPRESA.nombre}</a>`
+          ? `<a class="pedirDirecto" target="_blank" rel="noopener" href="https://wa.me/${HUEVOS_EMPRESA.telefonos[0].num}?text=${encodeURIComponent(`Hola ${HUEVOS_EMPRESA.nombre}, quiero pedir ${p.nombre.replace(" libre pastoreo", "")} (${p.desc.split(" · ")[0]}) a ${fmt(p.precio)} para el domingo. Los vi en la tienda Pedidos Listos.`)}">💬 Pedir a ${HUEVOS_EMPRESA.nombre}</a>`
           : ""}
       </div>`;
     el.querySelector(".etq").textContent = p.cat;
